@@ -1,0 +1,185 @@
+/* Design tokens and base styles shared by the static report and the dashboard.
+   Light is the default; dark follows the system unless the page sets data-theme. */
+
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --border: #E2E0D8;
+  --text: #1B1F23;
+  --text-muted: #5F6670;
+  --accent: #1F4E79;
+  --positive: #2E7D5B;
+  --warning: #B7791F;
+  --danger: #B4412F;
+  /* Tinted backgrounds for the gold-span highlight and hit/miss chips. */
+  --accent-soft: #E3ECF5;
+  --positive-soft: #F0F7F3;
+  --danger-soft: #FAEEEB;
+  --warning-soft: #F7ECD9;
+  --gridline: #ECEAE3;
+
+  /* Okabe-Ito, colour-blind safe; every series also gets a marker or label. */
+  --series-1: #0072B2;
+  --series-2: #E69F00;
+  --series-3: #009E73;
+  --series-4: #D55E00;
+  --series-5: #CC79A7;
+  --series-6: #56B4E9;
+  --series-7: #F0E442;
+  --series-8: #000000;
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius: 4px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101418;
+    --surface: #171C22;
+    --border: #262D35;
+    --text: #E6E8EB;
+    --text-muted: #98A1AB;
+    --accent: #6FA8DC;
+    --positive: #5FBF95;
+    --warning: #E0B050;
+    --danger: #E57A68;
+    --accent-soft: #1B2A3A;
+    --positive-soft: #16291F;
+    --danger-soft: #331E1A;
+    --warning-soft: #2E2615;
+    --gridline: #1F252C;
+    --series-8: #E6E8EB;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #101418;
+  --surface: #171C22;
+  --border: #262D35;
+  --text: #E6E8EB;
+  --text-muted: #98A1AB;
+  --accent: #6FA8DC;
+  --positive: #5FBF95;
+  --warning: #E0B050;
+  --danger: #E57A68;
+  --accent-soft: #1B2A3A;
+  --positive-soft: #16291F;
+  --danger-soft: #331E1A;
+  --warning-soft: #2E2615;
+  --gridline: #1F252C;
+  --series-8: #E6E8EB;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-weight: 600; line-height: 1.25; margin: 0 0 var(--space-3); }
+h1 { font-size: 28px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+p { margin: 0 0 var(--space-3); }
+small, .small { font-size: 13px; }
+.muted { color: var(--text-muted); }
+.mono, code, kbd { font-family: var(--font-mono); font-size: 14px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+}
+
+.notice {
+  border: 1px solid var(--warning);
+  background: var(--warning-soft);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  vertical-align: bottom;
+}
+table.data th.num { text-align: right; }
+table.data td.num { white-space: nowrap; }
+table.data td {
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  vertical-align: top;
+}
+table.data tbody tr:hover { background: var(--accent-soft); }
+
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  border: 1px solid currentColor;
+}
+.chip.hit { color: var(--positive); background: var(--positive-soft); }
+.chip.miss { color: var(--danger); background: var(--danger-soft); }
+
+mark.gold {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+  padding: 0 1px;
+}
+
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --text: #000000;
+    --text-muted: #444444;
+    --border: #BBBBBB;
+    color-scheme: light;
+  }
+  .no-print { display: none !important; }
+  .card { break-inside: avoid; border-color: #BBBBBB; }
+  table.data th { position: static; }
+  a { color: inherit; text-decoration: none; }
+}
