@@ -1,0 +1,22 @@
+# Demo benchmark: 16 Wikipedia articles and 2,428 SQuAD v1.1 questions.
+# Reproduce the README table with:
+#   uv run retrievalbench run --config examples/configs/demo.yaml
+corpus: ../corpus
+evalset: ../evalset/squad-demo.jsonl
+workdir: ../../.retrievalbench
+seed: 13
+split: test
+top_k: [1, 3, 5, 10]
+
+chunkers:
+  - {kind: fixed_tokens, size: 128, overlap: 16}
+  - {kind: fixed_tokens, size: 256, overlap: 32}
+  - {kind: sentence, max_tokens: 128}
+  - {kind: recursive, size: 256}
+
+retrievers:
+  - {kind: bm25}
+  - {kind: dense, embedder: minilm}
+  - {kind: dense, embedder: bge-small-en}
+  - {kind: dense, embedder: multilingual-e5-small}
+  - {kind: hybrid, embedder: bge-small-en}
