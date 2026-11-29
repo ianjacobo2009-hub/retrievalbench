@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Local benchmark state: caches, runs and reports are regenerated from config + seed.
+.retrievalbench/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+/report/
+node_modules/
+web/dist/
+tests/ui/screenshots/

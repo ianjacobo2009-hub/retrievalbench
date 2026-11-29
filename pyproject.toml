@@ -1,0 +1,122 @@
+[project]
+name = "retrievalbench"
+version = "0.1.0"
+description = "Measure the retrieval half of a RAG system on your own documents, with span-based labels and confidence intervals."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "faiss-cpu>=1.8 ; platform_machine != 'x86_64' or sys_platform != 'darwin'",
+    "faiss-cpu>=1.8,<1.12 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "pyyaml>=6",
+    "rank-bm25>=0.2.2",
+    "rich>=13",
+    "tiktoken>=0.7",
+    "typer>=0.12",
+]
+
+[project.scripts]
+retrievalbench = "retrievalbench.cli:main"
+
+[project.gui-scripts]
+retrievalbench-app = "retrievalbench.desktop:main"
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.2"]
+local = [
+    "numpy<2 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
+    "sentence-transformers>=2.7 ; platform_machine != 'x86_64' or sys_platform != 'darwin'",
+    "sentence-transformers>=2.7,<3.1 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
+    "torch==2.2.2 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
+    "torch>=2.2 ; platform_machine != 'x86_64' or sys_platform != 'darwin'",
+    "transformers>=4.40,<4.45 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
+]
+llm = [
+    "anthropic>=1.0",
+]
+dashboard = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+app = [
+    "pywebview>=5.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "hypothesis>=6.100",
+    "mypy>=1.10",
+    "nodejs-wheel>=20",
+    "playwright>=1.44",
+    "pre-commit>=3.7",
+    "pyinstaller>=6.6",
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/retrievalbench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "N"]
+# Word lists read better as one "a b c".split() string than as a 40-line list.
+ignore = ["SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Test names carry failure-mode IDs (test_E1_..., test_C4_...) so the register in
+# docs/failure-modes.md can be traced to tests by searching for the ID.
+# Tests use look-alike Unicode (fraktur, combining accents) on purpose (C7).
+"tests/**" = ["N802", "RUF001"]
+# HTML and SVG templates: one element per line reads better than wrapped strings.
+"src/retrievalbench/report/html.py" = ["E501"]
+"src/retrievalbench/report/charts.py" = ["E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src/retrievalbench"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["tiktoken.*", "pypdf.*", "faiss.*", "rank_bm25.*", "sentence_transformers.*", "huggingface_hub.*", "webview.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers -m 'not ui'"
+markers = ["ui: browser tests for the dashboard (need Chromium or Chrome)"]
+filterwarnings = [
+    # faiss's SWIG bindings trigger this on import under Python 3.12; not our code.
+    "ignore:builtin type .* has no __module__ attribute:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src/retrievalbench"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+
+[tool.uv]
+# The lockfile must also resolve on Intel Macs running macOS 13. The newest faiss
+# and torch wheels are not published there, and the last Intel-Mac torch (2.2.2)
+# stops at Python 3.12.
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64' and python_version < '3.13'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
