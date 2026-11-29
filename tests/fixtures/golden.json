@@ -1,0 +1,65 @@
+{
+  "fixed_tokens(size=48, overlap=8) | bm25": {
+    "hit": 1.0,
+    "mrr": 0.9125,
+    "ndcg": 0.934627,
+    "precision": 0.2,
+    "recall": 1.0
+  },
+  "fixed_tokens(size=48, overlap=8) | dense:fake-hash": {
+    "hit": 0.95,
+    "mrr": 0.786667,
+    "ndcg": 0.826778,
+    "precision": 0.19,
+    "recall": 0.95
+  },
+  "fixed_tokens(size=48, overlap=8) | hybrid:fake-hash": {
+    "hit": 1.0,
+    "mrr": 0.8875,
+    "ndcg": 0.916173,
+    "precision": 0.2,
+    "recall": 1.0
+  },
+  "markdown(size=96) | bm25": {
+    "hit": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "precision": 0.2,
+    "recall": 1.0
+  },
+  "markdown(size=96) | dense:fake-hash": {
+    "hit": 0.95,
+    "mrr": 0.816667,
+    "ndcg": 0.851186,
+    "precision": 0.19,
+    "recall": 0.95
+  },
+  "markdown(size=96) | hybrid:fake-hash": {
+    "hit": 1.0,
+    "mrr": 0.941667,
+    "ndcg": 0.956546,
+    "precision": 0.2,
+    "recall": 1.0
+  },
+  "sentence(max_tokens=64, overlap_sentences=0) | bm25": {
+    "hit": 1.0,
+    "mrr": 0.8625,
+    "ndcg": 0.89772,
+    "precision": 0.2,
+    "recall": 1.0
+  },
+  "sentence(max_tokens=64, overlap_sentences=0) | dense:fake-hash": {
+    "hit": 1.0,
+    "mrr": 0.766667,
+    "ndcg": 0.826186,
+    "precision": 0.2,
+    "recall": 1.0
+  },
+  "sentence(max_tokens=64, overlap_sentences=0) | hybrid:fake-hash": {
+    "hit": 1.0,
+    "mrr": 0.925,
+    "ndcg": 0.944639,
+    "precision": 0.2,
+    "recall": 1.0
+  }
+}

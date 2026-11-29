@@ -1,0 +1,20 @@
+{"question": "What do the main cables of a suspension bridge pass over?", "doc": "bridges.md", "answer_quote": "The main cables pass over two towers", "question_type": "factoid"}
+{"question": "Which parts of a suspension bridge are in compression?", "doc": "bridges.md", "answer_quote": "the towers are in compression", "question_type": "factoid"}
+{"question": "Why can suspension bridges span longer distances than beam bridges?", "doc": "bridges.md", "answer_quote": "Because steel is strong in tension, suspension bridges can span distances that no beam bridge could reach.", "question_type": "definition"}
+{"question": "How do modern designs stop a long deck from twisting in wind?", "doc": "bridges.md", "answer_quote": "Modern designs use aerodynamic deck shapes and stiffening trusses", "question_type": "factoid"}
+{"question": "At what altitude does arabica grow best?", "doc": "coffee.txt", "answer_quote": "between 1,000 and 2,000 meters", "question_type": "numeric"}
+{"question": "How much more caffeine does robusta have than arabica?", "doc": "coffee.txt", "answer_quote": "roughly twice as much caffeine as arabica", "question_type": "numeric"}
+{"question": "What is the bean belt?", "doc": "coffee.txt", "answer_quote": "between the Tropic of Cancer and the Tropic of Capricorn, a region often called the bean belt", "question_type": "definition"}
+{"question": "What does the washed method do to coffee cherries?", "doc": "coffee.txt", "answer_quote": "removes the fruit before drying", "question_type": "factoid"}
+{"question": "Why do cool nights improve arabica beans?", "doc": "coffee.txt", "answer_quote": "Slower ripening gives the beans more time to develop sugars and acids.", "question_type": "multi-sentence"}
+{"question": "What mainly causes tides?", "doc": "tides.txt", "answer_quote": "the gravitational pull of the Moon on the oceans", "question_type": "factoid"}
+{"question": "When do spring tides happen?", "doc": "tides.txt", "answer_quote": "When the Sun, Moon and Earth line up, at new moon and full moon", "question_type": "factoid"}
+{"question": "What are neap tides?", "doc": "tides.txt", "answer_quote": "These are called neap tides.", "question_type": "definition"}
+{"question": "How long is a lunar day?", "doc": "tides.txt", "answer_quote": "about 24 hours and 50 minutes", "question_type": "numeric"}
+{"question": "Is the Sun's tidal effect larger than the Moon's?", "doc": "tides.txt", "answer_quote": "its effect is a little less than half that of the Moon", "question_type": "negation"}
+{"question": "¿Dónde ocurre la fotosíntesis?", "doc": "fotosintesis.txt", "answer_quote": "Ocurre principalmente en los cloroplastos", "question_type": "factoid"}
+{"question": "¿Qué color de luz no absorbe la clorofila?", "doc": "fotosintesis.txt", "answer_quote": "absorbe la luz roja y azul y refleja la verde", "question_type": "negation"}
+{"question": "¿Qué ocurre en el ciclo de Calvin?", "doc": "fotosintesis.txt", "answer_quote": "En el ciclo de Calvin, la planta fija el dióxido de carbono y produce azúcares.", "question_type": "factoid"}
+{"question": "What does the lexer produce?", "doc": "compilers.md", "answer_quote": "The lexer turns characters into tokens.", "question_type": "factoid"}
+{"question": "What does the parser build?", "doc": "compilers.md", "answer_quote": "builds an abstract syntax tree", "question_type": "factoid"}
+{"question": "What does the code generator emit?", "doc": "compilers.md", "answer_quote": "emits machine instructions for the target processor", "question_type": "factoid"}
