@@ -27,7 +27,9 @@ def text_sha256(text: str) -> str:
 def l2_normalize(vectors: FloatArray) -> FloatArray:
     norms = np.linalg.norm(vectors, axis=1, keepdims=True)
     # A zero vector (empty text in some models) stays zero instead of becoming NaN.
-    return np.divide(vectors, norms, out=np.zeros_like(vectors), where=norms > 0)
+    # Annotated so mypy keeps the array type: numpy 2's stubs type np.divide(..., out=...) as Any.
+    out: FloatArray = np.divide(vectors, norms, out=np.zeros_like(vectors), where=norms > 0)
+    return out
 
 
 def _is_out_of_memory(exc: BaseException) -> bool:
