@@ -16,6 +16,10 @@ updates:
       - dependency-name: torch
       - dependency-name: transformers
       - dependency-name: sentence-transformers
+      # Dev-only Node for the dashboard build. New nodejs-wheel releases sometimes appear before their
+      # nodejs-wheel-binaries, which makes the whole uv update fail; bump it by hand when needed.
+      - dependency-name: nodejs-wheel
+      - dependency-name: nodejs-wheel-binaries
   - package-ecosystem: npm
     directory: /web
     schedule:
