@@ -9,6 +9,12 @@ updates:
       # Everywhere else the lockfile already resolves numpy 2.x, so major bumps add nothing.
       - dependency-name: numpy
         update-types: ["version-update:semver-major"]
+      # The `local` extra pins torch 2.2.2, transformers <4.45 and sentence-transformers <3.1 on Intel Macs.
+      # Dependabot raises those pins and then can't resolve them, so its whole uv update fails. Update these by
+      # hand with `uv lock --upgrade-package <name>`, which keeps the Intel-Mac pins.
+      - dependency-name: torch
+      - dependency-name: transformers
+      - dependency-name: sentence-transformers
   - package-ecosystem: npm
     directory: /web
     schedule:
