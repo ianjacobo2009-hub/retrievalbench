@@ -7,7 +7,7 @@ license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
     "faiss-cpu>=1.8 ; platform_machine != 'x86_64' or sys_platform != 'darwin'",
-    "faiss-cpu>=1.8,<1.12 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
+    "faiss-cpu>=1.8,<1.17 ; platform_machine == 'x86_64' and sys_platform == 'darwin'",
     "numpy>=1.26",
     "pydantic>=2.7",
     "pyyaml>=6",
