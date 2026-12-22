@@ -4,6 +4,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 10
     ignore:
       # Intel Macs must stay on numpy 1.x: the last Intel-Mac torch (2.2.2) was built against it.
       # Everywhere else the lockfile already resolves numpy 2.x, so major bumps add nothing.
